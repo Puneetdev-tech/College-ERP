@@ -114,7 +114,9 @@ function useCounter(target, duration = 1200) {
 function NeonKPICard({ icon: Icon, iconColor, label, value, subtext, subtextColor = "#10b981", delay = 0 }) {
   const [visible, setVisible] = useState(false);
   useEffect(() => { const t = setTimeout(() => setVisible(true), delay); return () => clearTimeout(t); }, [delay]);
-  const displayed = typeof value === "number" ? useCounter(value) : value;
+  // Always call useCounter unconditionally; only use the animated count when value is a number
+  const animatedCount = useCounter(typeof value === "number" ? value : 0);
+  const displayed = typeof value === "number" ? animatedCount : value;
 
   return (
     <div

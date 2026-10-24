@@ -93,11 +93,13 @@ export function StoreProvider({ children }) {
   const [sanitaryInventory, setSanitaryInventory] = useState([]);
   const [electricalInventory, setElectricalInventory] = useState([]);
 
-  // Helper: get current local datetime string
-  const getNowString = () => {
-    const tzOffset = new Date().getTimezoneOffset() * 60000;
-    return new Date(Date.now() - tzOffset).toISOString().slice(0, 19).replace("T", " ");
-  };
+  // Logout - declared before apiFetch so it can be called in the 401 handler
+  const logout = useCallback(() => {
+    localStorage.removeItem("rjit_token");
+    localStorage.removeItem("rjit_currentUser");
+    localStorage.removeItem("userRole");
+    setCurrentUser(null);
+  }, []);
 
   // Common API Fetch Helper
   const apiFetch = async (path, options = {}) => {
@@ -273,20 +275,18 @@ export function StoreProvider({ children }) {
   useEffect(() => {
     if (currentUser) {
       refreshAllData();
-      const interval = setInterval(() => {
-        refreshAllData();
-      }, 10000);
+      const interval = setInterval(refreshAllData, 10000);
       return () => clearInterval(interval);
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentUser]);
 
   // Load initial data on mount
   useEffect(() => {
     const token = localStorage.getItem("rjit_token");
-    if (token) {
-      refreshAllData();
-    }
+    if (token) refreshAllData();
     document.body.classList.remove("dark");
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Auth Operations
@@ -305,13 +305,6 @@ export function StoreProvider({ children }) {
     }
 
     return { success: false, message: res ? res.message : "Login failed!" };
-  };
-
-  const logout = () => {
-    localStorage.removeItem("rjit_token");
-    localStorage.removeItem("rjit_currentUser");
-    localStorage.removeItem("userRole");
-    setCurrentUser(null);
   };
 
   // User Management Operations

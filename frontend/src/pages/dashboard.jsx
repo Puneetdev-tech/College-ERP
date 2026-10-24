@@ -3,7 +3,6 @@ import Sidebar from "../components/sidebar";
 import Navbar from "../components/Navbar";
 import StatCard from "../components/Statcard";
 import MonthlyChart from "../components/MonthlyChart";
-import RecentActivities from "../components/RecentActivities";
 import LowStock from "../components/LowStock";
 import QuickActions from "../components/QuickActions";
 import { useStore } from "../context/StoreContext";
@@ -19,23 +18,11 @@ import {
   FaChartLine,
   FaShoppingCart,
   FaBoxes,
-  FaRocket,
-  FaStar,
   FaArrowRight
 } from "react-icons/fa";
 
 import { useNavigate } from "react-router-dom";
 
-const formatDateTime = (dateTimeStr) => {
-  if (!dateTimeStr) return "";
-  try {
-    const date = new Date(dateTimeStr.replace(" ", "T"));
-    if (isNaN(date.getTime())) return dateTimeStr;
-    return date.toLocaleDateString() + " " + date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-  } catch (e) {
-    return dateTimeStr;
-  }
-};
 
 // Animated greeting based on time of day
 function getGreeting() {

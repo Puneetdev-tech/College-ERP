@@ -1,17 +1,6 @@
 import { useState, useEffect } from "react";
-import {
-  FaTachometerAlt,
-  FaBoxes,
-  FaShoppingCart,
-  FaClipboardList,
-  FaChartBar,
-  FaBell,
-  FaCog,
-  FaTruck,
-  FaFilePdf,
-  FaUsers,
-  FaSignOutAlt
-} from "react-icons/fa";
+import { FaSignOutAlt } from "react-icons/fa";
+
 import { useNavigate, useLocation } from "react-router-dom";
 import { menuConfig } from "../data/menuConfig";
 import { useStore } from "../context/StoreContext";

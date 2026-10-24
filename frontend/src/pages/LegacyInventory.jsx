@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useStore } from "../context/StoreContext";
 import Sidebar from "../components/sidebar";
@@ -39,12 +39,15 @@ export default function LegacyInventory() {
     fetchLegacyInventory();
     fetchSanitaryInventory();
     fetchElectricalInventory();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
     setCurrentPage(1);
     setSearch("");
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeTab]);
+
 
   const formatDate = (dateStr) => {
     if (!dateStr) return "—";
@@ -116,7 +119,9 @@ export default function LegacyInventory() {
 
   useEffect(() => {
     setCurrentPage(1);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [search, itemsPerPage]);
+
 
   // Aggregate Metrics for Active Tab
   const totalValuation =
@@ -134,9 +139,9 @@ export default function LegacyInventory() {
       : filteredElectrical.reduce((acc, item) => acc + (Number(item.quantity) || 0), 0);
 
   const exportToCSV = () => {
-    let headers = [];
-    let rows = [];
-    let filename = "";
+    let headers;
+    let rows;
+    let filename;
 
     if (activeTab === "general") {
       filename = "Stationery_Legacy_Register.csv";

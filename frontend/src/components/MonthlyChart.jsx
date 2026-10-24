@@ -29,7 +29,7 @@ export default function MonthlyChart() {
         const monthName = monthNames[date.getMonth()];
         monthlyCounts[monthName] = (monthlyCounts[monthName] || 0) + 1;
       }
-    } catch (e) {
+    } catch (_e) {
       // ignore
     }
   });

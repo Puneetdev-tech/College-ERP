@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-import { FaUser, FaSlidersH, FaBuilding, FaLock, FaImage, FaCheckCircle, FaSave, FaHistory, FaTrash, FaTimes, FaUnlock, FaSearch, FaFilter, FaCheckSquare, FaSquare, FaDatabase, FaShieldAlt, FaClock, FaBell, FaCalendarAlt, FaPlay, FaToggleOn, FaToggleOff, FaVolumeUp } from "react-icons/fa";
+import { FaUser, FaSlidersH, FaBuilding, FaLock, FaImage, FaCheckCircle, FaSave, FaHistory, FaTrash, FaTimes, FaUnlock, FaSearch, FaFilter, FaCheckSquare, FaSquare, FaDatabase, FaShieldAlt, FaClock, FaBell, FaPlay, FaToggleOn, FaToggleOff } from "react-icons/fa";
+
 import Sidebar from "../components/sidebar";
 import { useStore } from "../context/StoreContext";
 import ConfirmDialog from "../components/ConfirmDialog";
@@ -38,7 +39,9 @@ export default function Settings() {
 
   // System Settings States
   const [lowStockThreshold, setLowStockThreshold] = useState(systemSettings?.lowStockThreshold || 10);
-  const [theme, setTheme] = useState(systemSettings?.theme || "light");
+  // theme state — value read from systemSettings; setter kept for future direct use
+  const [/* theme */, /* setTheme */] = useState(systemSettings?.theme || "light");
+
 
   // College Info States
   const [collegeName, setCollegeName] = useState(systemSettings?.collegeInfo?.name || "");
@@ -99,7 +102,9 @@ export default function Settings() {
       setProfilePhone(currentUser.phone || "+91 98765 43210");
       setProfilePhoto(currentUser.photo || "");
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentUser]);
+
 
   const handleFileChange = (e, type) => {
     const file = e.target.files[0];
@@ -434,12 +439,13 @@ export default function Settings() {
   const getDaysRemaining = (deletedAt) => {
     const deletedTime = new Date(deletedAt).getTime();
     const thirtyDays = 30 * 24 * 60 * 60 * 1000;
-    const elapsed = Date.now() - deletedTime;
+    const elapsed = new Date().getTime() - deletedTime;
     const remaining = thirtyDays - elapsed;
     if (remaining <= 0) return "0 days left";
     const days = Math.ceil(remaining / (24 * 60 * 60 * 1000));
     return `${days} days left`;
   };
+
 
   const filteredBackup = (backup || []).filter(item => {
     const detailText = formatBackupItemDetails(item).toLowerCase();

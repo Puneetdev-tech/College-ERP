@@ -35,27 +35,26 @@ function FlashItem({ flash, onDismiss }) {
   const [visible, setVisible] = useState(false);
   const [leaving, setLeaving] = useState(false);
 
-  useEffect(() => {
-    // Mount animation
-    const showTimer = setTimeout(() => setVisible(true), 10);
-
-    // Auto-dismiss
-    const dismissTimer = setTimeout(() => {
-      handleDismiss();
-    }, flash.duration || 4000);
-
-    return () => {
-      clearTimeout(showTimer);
-      clearTimeout(dismissTimer);
-    };
-  }, [flash.id]);
-
   const handleDismiss = () => {
     setLeaving(true);
     setTimeout(() => {
       onDismiss(flash.id);
     }, 350);
   };
+
+  useEffect(() => {
+    // Mount animation
+    const showTimer = setTimeout(() => setVisible(true), 10);
+
+    // Auto-dismiss
+    const dismissTimer = setTimeout(handleDismiss, flash.duration || 4000);
+
+    return () => {
+      clearTimeout(showTimer);
+      clearTimeout(dismissTimer);
+    };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [flash.id]);
 
   const c = COLORS[flash.type] || COLORS.info;
 

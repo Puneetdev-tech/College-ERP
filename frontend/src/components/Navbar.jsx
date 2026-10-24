@@ -4,9 +4,9 @@ import {
   FaSearch,
   FaSun,
   FaMoon,
-  FaDesktop,
   FaChevronRight
 } from "react-icons/fa";
+
 import { useNavigate } from "react-router-dom";
 import { useStore } from "../context/StoreContext";
 
@@ -193,28 +193,6 @@ export default function Navbar() {
     inventoryMatches.length > 0 ||
     orderMatches.length > 0 ||
     issueMatches.length > 0;
-
-  // Theme cycler: light -> dark
-  const cycleTheme = () => {
-    const currentTheme = systemSettings?.theme || "light";
-    const nextTheme = currentTheme === "light" ? "dark" : "light";
-    
-    updateSystemSettings({
-      ...systemSettings,
-      theme: nextTheme
-    });
-  };
-
-  const renderThemeIcon = () => {
-    const currentTheme = systemSettings?.theme || "light";
-    if (currentTheme === "light") return <FaSun className="text-amber-500 text-lg" />;
-    return <FaMoon className="text-cyan-400 text-lg" />;
-  };
-
-  const getThemeTitle = () => {
-    const currentTheme = systemSettings?.theme || "light";
-    return `Theme: ${currentTheme.charAt(0).toUpperCase() + currentTheme.slice(1)}`;
-  };
 
   const handleResultClick = (action) => {
     action();

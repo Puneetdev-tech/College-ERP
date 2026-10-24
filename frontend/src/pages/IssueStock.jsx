@@ -3,7 +3,6 @@ import {
   FaArrowRight, 
   FaClipboardList, 
   FaInfoCircle, 
-  FaCheckCircle, 
   FaExclamationTriangle,
   FaSearch,
   FaTimes,
@@ -15,12 +14,12 @@ import {
   FaSort,
   FaSortUp,
   FaSortDown,
-  FaStar,
   FaLayerGroup,
   FaFilter,
   FaChevronDown,
   FaChevronUp
 } from "react-icons/fa";
+
 import { useSearchParams } from "react-router-dom";
 import { useStore } from "../context/StoreContext";
 import Sidebar from "../components/sidebar";
@@ -41,7 +40,7 @@ const formatDateTime = (dateTimeStr) => {
     const date = new Date(dateTimeStr.replace(" ", "T"));
     if (isNaN(date.getTime())) return dateTimeStr;
     return date.toLocaleDateString() + " " + date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-  } catch (e) {
+  } catch (_e) {
     return dateTimeStr;
   }
 };
@@ -69,7 +68,6 @@ const parseDate = (dateStr) => {
       d = new Date(year, month, day, hour, minute);
       if (!isNaN(d.getTime())) return d;
     }
-  } catch (e) {}
   return new Date(0);
 };
 
@@ -84,8 +82,7 @@ export default function IssueStock() {
     inventory, 
     issuedStock, 
     issueStockItem, 
-    inventoryCategories, 
-    inventorySubcategories,
+    inventoryCategories,
     getRegisterForCategory
   } = useStore();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -102,8 +99,10 @@ export default function IssueStock() {
     return () => clearTimeout(t);
   }, []);
 
+  // Sync search state when URL query param changes
   useEffect(() => {
     setSearch(searchParamVal);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParamVal]);
 
   // Form states

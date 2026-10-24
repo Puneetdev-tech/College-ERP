@@ -10,9 +10,9 @@ import {
   FaTimes,
   FaArrowRight,
   FaExclamationTriangle,
-  FaTruck,
   FaLayerGroup
 } from "react-icons/fa";
+
 import { useSearchParams } from "react-router-dom";
 import { useStore } from "../context/StoreContext";
 import Sidebar from "../components/sidebar";
@@ -34,7 +34,7 @@ const formatDateTime = (dateTimeStr) => {
     const date = new Date(dateTimeStr.replace(" ", "T"));
     if (isNaN(date.getTime())) return dateTimeStr;
     return date.toLocaleDateString() + " " + date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-  } catch (e) {
+  } catch (_e) {
     return dateTimeStr;
   }
 };
@@ -59,7 +59,9 @@ export default function PlaceOrder() {
   // Sync state if URL query changes
   useEffect(() => {
     setSearch(searchParamVal);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParamVal]);
+
 
   // Form state
   const [supplier, setSupplier] = useState("");

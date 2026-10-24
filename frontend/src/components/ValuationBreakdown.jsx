@@ -1,4 +1,3 @@
-import React from "react";
 import { useStore } from "../context/StoreContext";
 import { FaMoneyBillWave, FaBolt, FaDesktop, FaChair, FaBroom, FaPen, FaFlask, FaRunning, FaBoxOpen } from "react-icons/fa";
 

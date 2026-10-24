@@ -119,13 +119,13 @@ export const createIssue = async (req, res, next) => {
     const isLowStock   = updatedStock <= threshold;
 
     // 5. Atomic transaction: decrement stock + create IssueLog
+    const issueDate = date ? new Date(date) : new Date();
     const result = await prisma.$transaction(async (tx) => {
       await tx.inventoryItem.update({
         where: { id: existingItem.id },
         data:  { stock: updatedStock, status: calcStatus(updatedStock, threshold) }
       });
 
-      const issueDate = date ? new Date(date) : new Date();
       const newIssue  = await tx.issueLog.create({
         data: {
           item:       existingItem.item || item || `${subcategory} - ${type}`,

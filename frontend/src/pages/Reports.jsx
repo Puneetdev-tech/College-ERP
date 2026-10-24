@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import {
   FaFileExcel, FaBuilding, FaListAlt, FaShoppingCart,
   FaSpinner, FaCheckCircle, FaPrint, FaFilePdf, FaSearch,
-  FaThList, FaChartBar, FaTimes, FaChevronDown, FaChevronRight
+  FaTimes, FaChevronDown, FaChevronRight
 } from "react-icons/fa";
 import { useStore } from "../context/StoreContext";
 import Sidebar from "../components/sidebar";

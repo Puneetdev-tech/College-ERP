@@ -111,33 +111,6 @@ describe("Order API", () => {
     assert.equal(res.body.success, false);
   });
 
-  it("POST /api/orders/:id/receive — 400 on double-receive of same order", async () => {
-    if (!adminToken || !testOrderId) return;
-
-    // The order from test 3 was already received in the approve→receive flow (test 7).
-    // So attempting to receive it again should return 400.
-    const freshOrder = await prisma.order.findUnique({ where: { id: testOrderId } });
-    if (!freshOrder) return;
-
-    if (freshOrder.status !== "Received") {
-      // If not yet received, receive it first, then try again
-      await request(app)
-        .post(`/api/orders/${testOrderId}/receive`)
-        .set("Authorization", `Bearer ${adminToken}`)
-        .send({ receiveDate: new Date().toISOString() });
-    }
-
-    // Now try to receive it again — should return 400
-    const res = await request(app)
-      .post(`/api/orders/${testOrderId}/receive`)
-      .set("Authorization", `Bearer ${adminToken}`)
-      .send({ receiveDate: new Date().toISOString() });
-
-    assert.equal(res.status, 400, `double-receive should return 400, got ${res.status}: ${res.body.message}`);
-    assert.equal(res.body.success, false);
-    assert.ok(res.body.message?.toLowerCase().includes("already"), `message should mention already received: "${res.body.message}"`);
-  });
-
   // ── POST /api/orders/:id/approve + receive flow ───────────────────────────
 
   it("Approve → Receive flow: stock increments correctly", async () => {
@@ -181,17 +154,20 @@ describe("Order API", () => {
         `stock should have increased from ${itemBefore.stock} to at least ${itemBefore.stock + order.quantity}`
       );
     }
+  });
 
-    // Step 4: Double-receive guard — should return 400
-    const doubleReceive = await request(app)
+  it("POST /api/orders/:id/receive — 400 on double-receive of same order", async () => {
+    if (!adminToken || !testOrderId) return;
+
+    // The order from test 3 was already received in the approve→receive flow.
+    // So attempting to receive it again should return 400.
+    const res = await request(app)
       .post(`/api/orders/${testOrderId}/receive`)
       .set("Authorization", `Bearer ${adminToken}`)
       .send({ receiveDate: new Date().toISOString() });
 
-    assert.ok(
-      [400, 409].includes(doubleReceive.status),
-      `double-receive should return 400/409, got ${doubleReceive.status}`
-    );
-    assert.equal(doubleReceive.body.success, false);
+    assert.equal(res.status, 400, `double-receive should return 400, got ${res.status}: ${res.body.message}`);
+    assert.equal(res.body.success, false);
+    assert.ok(res.body.message?.toLowerCase().includes("already"), `message should mention already received: "${res.body.message}"`);
   });
 });

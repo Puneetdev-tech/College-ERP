@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useStore } from "../context/StoreContext";
 import Sidebar from "../components/sidebar";
@@ -12,10 +12,10 @@ import {
   FaChevronRight,
   FaSoap,
   FaMoneyBillWave,
-  FaBoxes,
-  FaTruckLoading
+  FaBoxes
 } from "react-icons/fa";
 import { motion } from "framer-motion";
+
 
 export default function LegacySanitaryInventory() {
   const navigate = useNavigate();
@@ -70,7 +70,9 @@ export default function LegacySanitaryInventory() {
 
   useEffect(() => {
     setCurrentPage(1);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [search, itemsPerPage]);
+
 
   return (
     <div className="bg-slate-100 min-h-screen text-slate-800 transition-colors duration-300">

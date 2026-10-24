@@ -2,7 +2,6 @@ import { useState, useRef, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { createPortal } from "react-dom";
 import { useStore } from "../context/StoreContext";
-import { playBeep } from "../components/useSpeech";
 import ExcelJS from "exceljs";
 
 /* ─── Excel Exporter ───────────────────────────────────────────────────────── */
@@ -2002,10 +2001,6 @@ export default function InventoryChatbot() {
   const inputRef = useRef(null);
   const recognitionRef = useRef(null);
 
-  // Check if user has chatbot access
-  const hasAccess = currentUser?.role === "Admin" || currentUser?.chatbotAccess === true;
-  if (!hasAccess) return null;
-
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };
@@ -2251,6 +2246,10 @@ export default function InventoryChatbot() {
     "Inventory summary",
     "All orders"
   ];
+
+  // Check if user has chatbot access
+  const hasAccess = currentUser?.role === "Admin" || currentUser?.chatbotAccess === true;
+  if (!hasAccess) return null;
 
   return (
     <>
