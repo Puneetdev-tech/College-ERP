@@ -68,6 +68,9 @@ const parseDate = (dateStr) => {
       d = new Date(year, month, day, hour, minute);
       if (!isNaN(d.getTime())) return d;
     }
+  } catch (_e) {
+    // ignore parse error
+  }
   return new Date(0);
 };
 
